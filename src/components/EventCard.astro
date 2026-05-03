@@ -1,0 +1,59 @@
+---
+import { Calendar, ChevronRight } from 'lucide-react';
+
+interface Props {
+  title: string;
+  description: string;
+  publishDate: Date;
+  image?: string;
+  badge?: string;
+  endDate?: string;
+  slug: string;
+}
+
+const { title, description, publishDate, image, badge, endDate, slug } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat('ko-KR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(publishDate);
+---
+
+<a href={`/events/${slug}`} class="group block overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl border border-gray-100">
+  <div class="relative aspect-[4/3] overflow-hidden">
+    {image ? (
+      <img 
+        src={image} 
+        alt={title} 
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-hospital-accent/30">
+        <span class="text-hospital-secondary font-medium">이미지 준비중</span>
+      </div>
+    )}
+    {badge && (
+      <span class="absolute left-4 top-4 rounded-full bg-hospital-gold px-3 py-1 text-xs font-bold text-white shadow-sm">
+        {badge}
+      </span>
+    )}
+  </div>
+  
+  <div class="p-6">
+    <div class="mb-2 flex items-center text-xs text-gray-400">
+      <Calendar size={14} class="mr-1" />
+      <span>{formattedDate} {endDate && `~ ${endDate}`}</span>
+    </div>
+    <h3 class="mb-2 text-xl font-bold text-hospital-dark group-hover:text-hospital-secondary transition-colors line-clamp-1">
+      {title}
+    </h3>
+    <p class="mb-4 text-sm text-gray-500 line-clamp-2 leading-relaxed">
+      {description}
+    </p>
+    <div class="flex items-center text-sm font-semibold text-hospital-secondary group-hover:translate-x-1 transition-transform">
+      자세히 보기
+      <ChevronRight size={16} class="ml-1" />
+    </div>
+  </div>
+</a>
